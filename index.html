@@ -7,18 +7,104 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class'
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceSubtle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
         }
-        .animate-fade-in {
-            animation: fadeIn 1s ease-out;
+        .dark body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dark .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
     </style>
 </head>
@@ -52,68 +138,86 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-purple-700 dark:from-blue-800 dark:to-purple-900 text-white relative overflow-hidden">
-        <div class="absolute inset-0 bg-black opacity-20 dark:opacity-30"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <section class="hero-bg text-white relative overflow-hidden py-32">
+        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <h2 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">Become an Online Forex Trader with Marvfx</h2>
-                <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto">Join the Marvfx Group and start earning cash through forex trading. No experience required - we provide everything you need to succeed. Join over 10,000+ successful traders worldwide.</p>
-                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
-                    <a href="#join" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">Join Marvfx Group Now</a>
-                    <a href="#testimonials" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-600 dark:hover:text-blue-800 transition duration-300">See Success Stories</a>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 animate-fade-in gradient-text">
+                    Master Forex Trading
+                </h1>
+                <h2 class="text-2xl md:text-4xl font-bold mb-8 text-white">
+                    Join Marvfx & Start Earning Cash Today
+                </h2>
+                <p class="text-xl md:text-2xl mb-12 max-w-4xl mx-auto text-gray-100 leading-relaxed">
+                    Transform your financial future with our proven forex trading system. No experience needed - we provide expert signals, comprehensive education, and a supportive community to help you succeed.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-6 mb-16">
+                    <a href="#join" class="bg-white text-purple-600 px-10 py-5 rounded-full font-bold text-xl hover:bg-gray-100 hover:scale-105 transition-all duration-300 transform shadow-2xl hover:shadow-purple-500/25">
+                        🚀 Start Trading Now
+                    </a>
+                    <a href="#testimonials" class="border-3 border-white text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-white hover:text-purple-600 transition-all duration-300 hover:scale-105">
+                        ⭐ See Success Stories
+                    </a>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-                    <div class="text-center">
-                        <div class="text-3xl font-bold">$2.5M+</div>
-                        <div class="text-lg">Total Payouts</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-20">
+                    <div class="text-center animate-slide-up" style="animation-delay: 0.2s">
+                        <div class="text-5xl font-bold mb-2">$2.5M+</div>
+                        <div class="text-xl text-gray-200">Total Payouts</div>
+                        <div class="w-16 h-1 bg-white mx-auto mt-4 rounded-full"></div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold">10,000+</div>
-                        <div class="text-lg">Active Traders</div>
+                    <div class="text-center animate-slide-up" style="animation-delay: 0.4s">
+                        <div class="text-5xl font-bold mb-2">10,000+</div>
+                        <div class="text-xl text-gray-200">Active Traders</div>
+                        <div class="w-16 h-1 bg-white mx-auto mt-4 rounded-full"></div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold">95%</div>
-                        <div class="text-lg">Success Rate</div>
+                    <div class="text-center animate-slide-up" style="animation-delay: 0.6s">
+                        <div class="text-5xl font-bold mb-2">95%</div>
+                        <div class="text-xl text-gray-200">Success Rate</div>
+                        <div class="w-16 h-1 bg-white mx-auto mt-4 rounded-full"></div>
                     </div>
                 </div>
             </div>
         </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent dark:from-gray-900"></div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-16 bg-white dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">About Marvfx Group</h3>
-                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">Marvfx is a premier forex trading community that empowers individuals to become successful online traders. Our group provides expert guidance, trading signals, educational resources, and a supportive network to help you generate consistent income from forex markets.</p>
+    <section id="about" class="py-24 bg-white dark:bg-gray-900 relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 opacity-50"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Why Choose Marvfx?</h3>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                    Join thousands of successful traders who have transformed their financial future with our comprehensive forex trading platform. We provide everything you need to succeed in the forex market.
+                </p>
             </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="bg-blue-100 dark:bg-blue-900 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 dark:from-blue-600 dark:to-blue-700 rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-8 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
                         </svg>
                     </div>
-                    <h4 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Expert Trading Signals</h4>
-                    <p class="text-gray-600 dark:text-gray-300">Receive daily trading signals from our experienced traders to maximize your profits.</p>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Expert Signals</h4>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">Receive daily trading signals from our experienced traders to maximize your profits and minimize risks.</p>
                 </div>
-                <div class="text-center">
-                    <div class="bg-green-100 dark:bg-green-900 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 dark:from-green-600 dark:to-green-700 rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-8 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                         </svg>
                     </div>
-                    <h4 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Comprehensive Education</h4>
-                    <p class="text-gray-600 dark:text-gray-300">Access our extensive library of trading courses, webinars, and tutorials.</p>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Complete Education</h4>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">Access our extensive library of trading courses, webinars, and tutorials designed for all skill levels.</p>
                 </div>
-                <div class="text-center">
-                    <div class="bg-purple-100 dark:bg-purple-900 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="text-center group">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 dark:from-purple-600 dark:to-purple-700 rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-8 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
                     </div>
-                    <h4 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Community Support</h4>
-                    <p class="text-gray-600 dark:text-gray-300">Join a thriving community of traders sharing insights and strategies.</p>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Active Community</h4>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">Join a thriving community of traders sharing insights, strategies, and supporting each other's success.</p>
                 </div>
             </div>
         </div>
@@ -204,42 +308,44 @@
             <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-8">Ready to Start Your Forex Journey?</h3>
             <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">Join Marvfx Group today and unlock your potential as an online forex trader. Start earning cash immediately!</p>
             <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-lg">
-                <h4 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Membership Options</h4>
-                <div class="grid md:grid-cols-3 gap-6 mb-8">
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
-                        <h5 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Basic</h5>
-                        <p class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4">$99<span class="text-sm font-normal">/month</span></p>
-                        <ul class="text-left text-gray-600 dark:text-gray-300 mb-4">
-                            <li>• Trading Signals</li>
-                            <li>• Basic Education</li>
-                            <li>• Community Access</li>
+                <h4 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Membership Plan</h4>
+                <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <!-- Monthly Plan -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <h5 class="text-xl font-semibold mb-4 text-center text-gray-900 dark:text-white">Monthly Plan</h5>
+                        <p class="text-3xl font-bold text-center text-blue-600 dark:text-blue-400 mb-4">$20<span class="text-lg font-normal">/month</span></p>
+                        <ul class="text-left text-gray-600 dark:text-gray-300 mb-6 space-y-2">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Daily Trading Signals</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Comprehensive Education</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Community Access</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 24/7 Support</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Risk Management Training</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Cash Rewards & Commissions</li>
                         </ul>
-                        <button class="bg-blue-600 dark:bg-blue-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 transition duration-300 w-full">Join Basic</button>
+                        <button class="bg-blue-600 dark:bg-blue-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 transition duration-300 w-full">Choose Monthly</button>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border-2 border-blue-600 dark:border-blue-400 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
-                        <h5 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Pro</h5>
-                        <p class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4">$199<span class="text-sm font-normal">/month</span></p>
-                        <ul class="text-left text-gray-600 dark:text-gray-300 mb-4">
-                            <li>• All Basic Features</li>
-                            <li>• Advanced Strategies</li>
-                            <li>• 1-on-1 Coaching</li>
-                            <li>• Priority Support</li>
+
+                    <!-- Yearly Plan -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border-2 border-green-500 dark:border-green-400 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Save 17%
+                        </div>
+                        <h5 class="text-xl font-semibold mb-4 text-center text-gray-900 dark:text-white">Yearly Plan</h5>
+                        <p class="text-3xl font-bold text-center text-green-600 dark:text-green-400 mb-2">$200<span class="text-lg font-normal">/year</span></p>
+                        <p class="text-sm text-center text-gray-500 dark:text-gray-400 mb-4">That's only $16.67/month</p>
+                        <ul class="text-left text-gray-600 dark:text-gray-300 mb-6 space-y-2">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Daily Trading Signals</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Comprehensive Education</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Community Access</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 24/7 Support</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Risk Management Training</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Cash Rewards & Commissions</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Priority Access to New Features</li>
                         </ul>
-                        <button class="bg-blue-600 dark:bg-blue-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 transition duration-300 w-full">Join Pro</button>
-                    </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
-                        <h5 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">VIP</h5>
-                        <p class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4">$399<span class="text-sm font-normal">/month</span></p>
-                        <ul class="text-left text-gray-600 dark:text-gray-300 mb-4">
-                            <li>• All Pro Features</li>
-                            <li>• Exclusive Signals</li>
-                            <li>• Portfolio Management</li>
-                            <li>• VIP Community</li>
-                        </ul>
-                        <button class="bg-blue-600 dark:bg-blue-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 transition duration-300 w-full">Join VIP</button>
+                        <button class="bg-green-600 dark:bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-700 dark:hover:bg-green-600 transition duration-300 w-full">Choose Yearly</button>
                     </div>
                 </div>
-                <p class="text-gray-600 dark:text-gray-300">All memberships include cash rewards for referrals and trading performance. Start earning today!</p>
+                <p class="text-gray-600 dark:text-gray-300 text-center mt-6">Start your forex trading journey today and earn cash through trading and referrals!</p>
             </div>
         </div>
     </section>
